@@ -63,13 +63,9 @@
     }
 
     .logo-box {
-      background-color: var(--branco);
-      padding: 14px 22px;
-      border-radius: 20px;
       display: inline-block;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-      max-width: 230px;
+      margin-bottom: 14px;
+      max-width: 165px;
       width: 100%;
     }
 
@@ -77,6 +73,7 @@
       width: 100%;
       height: auto;
       display: block;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
     }
 
     .badge-topo {
@@ -276,7 +273,7 @@
     /* Ajustes finos no celular para 2 colunas ficarem leves e elegantes */
     @media (max-width: 560px) {
       .hero h1 { font-size: 1.75rem; }
-      .logo-box { max-width: 195px; padding: 12px 16px; }
+      .logo-box { max-width: 140px; }
       .services-grid { gap: 10px; }
       .card-media { height: 84px; }
       .card-media .svg-fallback { width: 34px; height: 34px; }
