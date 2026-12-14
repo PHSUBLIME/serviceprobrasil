@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVICEPROBRASIL | Manutenções e Reformas</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #072146;
+      color: #ffffff;
+      border-top: 8px solid #f58220;
+      border-bottom: 10px solid #009846;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+    }
+
+    /* Logo grande com borda arredondada */
+    .logo-box {
+      background-color: #ffffff;
+      padding: 18px 24px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Cabeçalho */
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #f58220;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .segment {
+      color: #dbe6f5;
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    /* Lista dos 8 serviços */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .service-card {
+      background-color: #ffffff;
+      color: #072146;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(245, 130, 32, 0.35);
+    }
+
+    .service-info h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .service-info p {
+      font-size: 0.88rem;
+      color: #4a5568;
+      font-weight: 500;
+    }
+
+    .service-arrow {
+      background-color: #f0f4f8;
+      color: #072146;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    /* Chamada WhatsApp */
+    .cta-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #009846;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 16px 24px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 152, 70, 0.45);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #00b353;
+      transform: scale(1.02);
+    }
+
+    .phone-highlight {
+      margin-top: 12px;
+      color: #f58220;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-size: 0.8rem;
+      color: #8fa3bf;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Logo (coloque o arquivo logo.png na mesma pasta do index.html no GitHub) -->
+    <div class="logo-box">
+      <img src="logo.png" alt="Logo Service ProBrasil Manutenções e Reformas" />
+    </div>
+
+    <h1>SERVICEPROBRASIL</h1>
+    <p class="subtitle">MANUTENÇÕES E REFORMAS</p>
+    <p class="segment">Predial e Residencial</p>
+
+    <!-- Os 8 serviços (clique leva direto para o WhatsApp) -->
+    <section class="services-list">
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Pintura." target="_blank">
+        <div class="service-info">
+          <h2>PINTURA</h2>
+          <p>Predial e residencial</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Hidr%C3%A1ulica." target="_blank">
+        <div class="service-info">
+          <h2>HIDRÁULICA</h2>
+          <p>Encanamento e reparos</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20El%C3%A9trica." target="_blank">
+        <div class="service-info">
+          <h2>ELÉTRICA</h2>
+          <p>Instalações e manutenção</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Drywall." target="_blank">
+        <div class="service-info">
+          <h2>DRYWALL</h2>
+          <p>Divisórias e forros</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Revestimentos." target="_blank">
+        <div class="service-info">
+          <h2>REVESTIMENTOS</h2>
+          <p>Pisos e paredes</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Blindex." target="_blank">
+        <div class="service-info">
+          <h2>BLINDEX</h2>
+          <p>Vidros e box</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Esquadrias%20em%20Alum%C3%ADnio." target="_blank">
+        <div class="service-info">
+          <h2>ESQUADRIAS EM ALUMÍNIO</h2>
+          <p>Janelas e portas</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+
+      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Automa%C3%A7%C3%B5es." target="_blank">
+        <div class="service-info">
+          <h2>AUTOMAÇÕES</h2>
+          <p>Portões e sistemas inteligentes</p>
+        </div>
+        <span class="service-arrow">➔</span>
+      </a>
+    </section>
+
+    <!-- Botão Principal WhatsApp -->
+    <p class="cta-text">ORÇAMENTO SEM COMPROMISSO</p>
+    <a class="whatsapp-btn" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+      </svg>
+      CHAMA NO WHATSAPP
+    </a>
+    <p class="phone-highlight">(21) 96890-0193</p>
+
+    <footer>
+      © 2026 SERVICEPROBRASIL - Todos os direitos reservados
+    </footer>
+  </main>
+</body>
+</html>
