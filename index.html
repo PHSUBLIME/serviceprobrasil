@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SERVICEPROBRASIL | Manutenções e Reformas</title>
+  <title>SERVICEPROBRASIL | Manutenções e Reformas Prediais e Residenciais</title>
   <style>
+    :root {
+      --azul-escuro: #061c3d;
+      --azul-medio: #0a2d61;
+      --laranja: #f58220;
+      --verde: #009846;
+      --verde-hover: #00b353;
+      --branco: #ffffff;
+      --cinza-texto: #4a5568;
+      --cinza-claro: #f4f7fb;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -12,33 +23,40 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #072146;
-      color: #ffffff;
-      border-top: 8px solid #f58220;
-      border-bottom: 10px solid #009846;
+      background: linear-gradient(180deg, var(--azul-escuro) 0%, #092652 55%, var(--azul-escuro) 100%);
+      color: var(--branco);
+      border-top: 8px solid var(--laranja);
+      border-bottom: 10px solid var(--verde);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 32px 16px 48px;
+      line-height: 1.5;
     }
 
     .container {
       width: 100%;
-      max-width: 540px;
-      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 18px 80px;
     }
 
-    /* Logo grande com borda arredondada */
+    /* ===== HERO / CABEÇALHO ===== */
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
     .logo-box {
-      background-color: #ffffff;
-      padding: 18px 24px;
-      border-radius: 20px;
+      background-color: var(--branco);
+      padding: 18px 26px;
+      border-radius: 22px;
       display: inline-block;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      max-width: 280px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      max-width: 270px;
       width: 100%;
     }
 
@@ -48,216 +66,842 @@
       display: block;
     }
 
-    /* Cabeçalho */
-    h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: #f58220;
-      font-size: 1.05rem;
+    .badge-topo {
+      display: inline-block;
+      background: rgba(245, 130, 32, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.5);
+      color: #ffb067;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
       margin-bottom: 6px;
     }
 
-    .segment {
-      color: #dbe6f5;
-      font-size: 1rem;
-      margin-bottom: 28px;
+    .hero .subtitle {
+      color: var(--laranja);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
     }
 
-    /* Lista dos 8 serviços */
-    .services-list {
+    .hero .segment {
+      color: #d6e4f5;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .diferenciais {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .diferencial-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #eef4fc;
+      font-weight: 600;
+    }
+
+    .btn-principal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--verde);
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: 50px;
+      box-shadow: 0 8px 24px rgba(0, 152, 70, 0.45);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-principal:hover {
+      background-color: var(--verde-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ===== SEÇÃO SERVIÇOS ===== */
+    .section-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: #b9cde6;
+      font-size: 0.96rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 680px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
     }
 
     .service-card {
-      background-color: #ffffff;
-      color: #072146;
-      text-decoration: none;
-      padding: 14px 20px;
-      border-radius: 14px;
+      background-color: var(--branco);
+      color: var(--azul-escuro);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: none;
       text-align: left;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .service-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(245, 130, 32, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(245, 130, 32, 0.35);
     }
 
-    .service-info h2 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    .service-info p {
-      font-size: 0.88rem;
-      color: #4a5568;
-      font-weight: 500;
-    }
-
-    .service-arrow {
-      background-color: #f0f4f8;
-      color: #072146;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .card-media {
+      position: relative;
+      height: 140px;
+      width: 100%;
+      background: linear-gradient(135deg, #0b2d61 0%, #13448f 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      flex-shrink: 0;
-      margin-left: 12px;
+      overflow: hidden;
     }
 
-    /* Chamada WhatsApp */
-    .cta-text {
-      font-size: 0.95rem;
+    .card-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .card-media .svg-fallback {
+      width: 72px;
+      height: 72px;
+      opacity: 0.92;
+      z-index: 1;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      background: rgba(6, 28, 61, 0.85);
+      color: #ffb067;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 14px;
-      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
     }
 
-    .whatsapp-btn {
+    .card-body {
+      padding: 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--azul-escuro);
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--cinza-texto);
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--laranja);
+      border-top: 1px solid #edf2f7;
+      padding-top: 10px;
+    }
+
+    /* ===== AVALIAÇÃO GOOGLE & REDES SOCIAIS ===== */
+    .social-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 680px) {
+      .social-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .info-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      font-size: 0.9rem;
+      color: #cbd9ec;
+      margin-bottom: 18px;
+    }
+
+    .btn-google {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--branco);
+      color: var(--azul-escuro);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 50px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-google:hover {
+      transform: scale(1.03);
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: var(--branco);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-social:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .bg-face  { background: #1877f2; }
+    .bg-whats { background: var(--verde); }
+
+    /* ===== RODAPÉ ===== */
+    footer {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 24px;
+      color: #9cb3d1;
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--laranja);
+    }
+
+    /* ===== MODAL (NOVA JANELA DO SERVIÇO) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 14, 32, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--branco);
+      color: var(--azul-escuro);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      position: relative;
+      height: 170px;
+      background: linear-gradient(135deg, #061c3d 0%, #13448f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-header img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .modal-header .svg-fallback {
+      width: 85px;
+      height: 85px;
+      z-index: 1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--branco);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      padding: 22px 24px 24px;
+      overflow-y: auto;
+    }
+
+    .modal-content h3 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--azul-escuro);
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      color: var(--laranja);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-desc {
+      color: var(--cinza-texto);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-list-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--azul-escuro);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .modal-list {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .modal-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+      color: #2d3748;
+    }
+
+    .modal-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--verde);
+      font-weight: 900;
+    }
+
+    .modal-cta {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background-color: #009846;
-      color: #ffffff;
+      background: var(--verde);
+      color: var(--branco);
       text-decoration: none;
-      font-size: 1.15rem;
       font-weight: 800;
-      padding: 16px 24px;
-      border-radius: 50px;
-      box-shadow: 0 6px 20px rgba(0, 152, 70, 0.45);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      font-size: 1rem;
+      padding: 15px 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 152, 70, 0.35);
+      transition: background 0.2s ease;
     }
 
-    .whatsapp-btn:hover {
-      background-color: #00b353;
-      transform: scale(1.02);
+    .modal-cta:hover {
+      background: var(--verde-hover);
     }
 
-    .phone-highlight {
-      margin-top: 12px;
-      color: #f58220;
-      font-size: 1.15rem;
-      font-weight: 700;
+    /* ===== BOTÃO FLUTUANTE WHATSAPP ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background-color: #25d366;
+      color: var(--branco);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+      animation: pulse 2s infinite;
+      transition: transform 0.2s ease;
     }
 
-    footer {
-      margin-top: 36px;
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    .whatsapp-float::after {
+      content: "Orçamento Rápido";
+      position: absolute;
+      right: 72px;
+      background: var(--branco);
+      color: var(--azul-escuro);
       font-size: 0.8rem;
-      color: #8fa3bf;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .whatsapp-float:hover::after {
+      opacity: 1;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
     }
   </style>
 </head>
 <body>
+
   <main class="container">
-    <!-- Logo (coloque o arquivo logo.png na mesma pasta do index.html no GitHub) -->
-    <div class="logo-box">
-      <img src="logo.png" alt="Logo Service ProBrasil Manutenções e Reformas" />
-    </div>
+    <!-- TOPO / APRESENTAÇÃO -->
+    <header class="hero">
+      <div class="logo-box">
+        <img src="logo.png" alt="Logo Service ProBrasil Manutenções e Reformas" />
+      </div>
+      <br>
+      <span class="badge-topo">★ Qualidade, Segurança e Garantia</span>
+      <h1>SERVICEPROBRASIL</h1>
+      <p class="subtitle">MANUTENÇÕES E REFORMAS</p>
+      <p class="segment">Soluções completas em manutenção e reforma <strong>Predial e Residencial</strong>, com acabamento impecável e atendimento ágil.</p>
 
-    <h1>SERVICEPROBRASIL</h1>
-    <p class="subtitle">MANUTENÇÕES E REFORMAS</p>
-    <p class="segment">Predial e Residencial</p>
+      <div class="diferenciais">
+        <span class="diferencial-item">✔ Orçamento Sem Compromisso</span>
+        <span class="diferencial-item">✔ Equipe Especializada</span>
+        <span class="diferencial-item">✔ Atendimento Predial e Residencial</span>
+      </div>
 
-    <!-- Os 8 serviços (clique leva direto para o WhatsApp) -->
-    <section class="services-list">
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Pintura." target="_blank">
-        <div class="service-info">
-          <h2>PINTURA</h2>
-          <p>Predial e residencial</p>
-        </div>
-        <span class="service-arrow">➔</span>
+      <a class="btn-principal" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SERVICEPROBRASIL%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+        SOLICITAR ORÇAMENTO AGORA
       </a>
+    </header>
 
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Hidr%C3%A1ulica." target="_blank">
-        <div class="service-info">
-          <h2>HIDRÁULICA</h2>
-          <p>Encanamento e reparos</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
+    <!-- NOSSOS SERVIÇOS -->
+    <section>
+      <div class="section-title">
+        <h2>Nossos Serviços Especializados</h2>
+        <p>Clique em qualquer serviço abaixo para ver os detalhes e pedir seu orçamento</p>
+      </div>
 
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20El%C3%A9trica." target="_blank">
-        <div class="service-info">
-          <h2>ELÉTRICA</h2>
-          <p>Instalações e manutenção</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
-
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Drywall." target="_blank">
-        <div class="service-info">
-          <h2>DRYWALL</h2>
-          <p>Divisórias e forros</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
-
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Revestimentos." target="_blank">
-        <div class="service-info">
-          <h2>REVESTIMENTOS</h2>
-          <p>Pisos e paredes</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
-
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Blindex." target="_blank">
-        <div class="service-info">
-          <h2>BLINDEX</h2>
-          <p>Vidros e box</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
-
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Esquadrias%20em%20Alum%C3%ADnio." target="_blank">
-        <div class="service-info">
-          <h2>ESQUADRIAS EM ALUMÍNIO</h2>
-          <p>Janelas e portas</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
-
-      <a class="service-card" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Automa%C3%A7%C3%B5es." target="_blank">
-        <div class="service-info">
-          <h2>AUTOMAÇÕES</h2>
-          <p>Portões e sistemas inteligentes</p>
-        </div>
-        <span class="service-arrow">➔</span>
-      </a>
+      <div class="services-grid" id="servicesGrid">
+        <!-- Preenchido automaticamente pelo JavaScript -->
+      </div>
     </section>
 
-    <!-- Botão Principal WhatsApp -->
-    <p class="cta-text">ORÇAMENTO SEM COMPROMISSO</p>
-    <a class="whatsapp-btn" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
-      </svg>
-      CHAMA NO WHATSAPP
-    </a>
-    <p class="phone-highlight">(21) 96890-0193</p>
+    <!-- AVALIAÇÃO NO GOOGLE E REDES SOCIAIS -->
+    <section class="social-section">
+      <div class="info-box">
+        <div class="stars">★★★★★</div>
+        <h3>Avalie nosso trabalho no Google!</h3>
+        <p>Já contratou a SERVICEPROBRASIL? Sua avaliação ajuda outros clientes a confiarem no nosso serviço.</p>
+        <!-- TROQUE O LINK ABAIXO PELO SEU LINK DO GOOGLE MEU NEGÓCIO -->
+        <a class="btn-google" href="https://www.google.com/search?q=SERVICEPROBRASIL" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+          AVALIAR NO GOOGLE
+        </a>
+      </div>
 
+      <div class="info-box">
+        <h3>Conecte-se com a SERVICEPROBRASIL</h3>
+        <p>Acompanhe nossas obras, antes e depois, e fale direto com a nossa equipe pelo WhatsApp.</p>
+        <div class="social-buttons">
+          <!-- TROQUE O LINK DO INSTAGRAM ABAIXO -->
+          <a class="btn-social bg-insta" href="https://www.instagram.com/" target="_blank">
+            Instagram
+          </a>
+          <!-- TROQUE O LINK DO FACEBOOK ABAIXO (ou apague se não usar) -->
+          <a class="btn-social bg-face" href="https://www.facebook.com/" target="_blank">
+            Facebook
+          </a>
+          <a class="btn-social bg-whats" href="https://wa.me/5521968900193" target="_blank">
+            WhatsApp (21) 96890-0193
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
     <footer>
-      © 2026 SERVICEPROBRASIL - Todos os direitos reservados
+      <p><strong>SERVICEPROBRASIL</strong> - Manutenções e Reformas Prediais e Residenciais</p>
+      <p>WhatsApp Comercial: (21) 96890-0193</p>
+      <p style="margin-top: 8px;">© 2026 Todos os direitos reservados</p>
+
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 0.78rem; color: #7f97b8;">
+        Criado por <a href="https://phsublime.com.br" target="_blank" style="color: #f58220; text-decoration: none; font-weight: 700;">PHSUBLIME</a> • 
+        <a href="https://wa.me/5521986147221?text=Ol%C3%A1!%20Vi%20o%20site%20da%20ServiceProBrasil%20e%20gostaria%20de%20criar%20um%20site%20tamb%C3%A9m." target="_blank" style="color: #9cb3d1; text-decoration: none;">(21) 98614-7221</a> / 
+        <a href="https://wa.me/552197666349" target="_blank" style="color: #9cb3d1; text-decoration: none;">(21) 9766-6349</a>
+      </div>
     </footer>
   </main>
+
+  <!-- JANELA MODAL DE DETALHES DO SERVIÇO -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-box">
+      <div class="modal-header" id="modalHeader">
+        <button class="modal-close" id="modalClose" aria-label="Fechar janela">✕</button>
+      </div>
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p class="modal-sub" id="modalSub"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <p class="modal-list-title">O que realizamos:</p>
+        <ul class="modal-list" id="modalList"></ul>
+        <a class="modal-cta" id="modalWhats" href="#" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+          <span id="modalWhatsText">Pedir Orçamento</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+  <a class="whatsapp-float" href="https://wa.me/5521968900193?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SERVICEPROBRASIL%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" aria-label="Falar no WhatsApp">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+  </a>
+
+  <script>
+    const servicos = [
+      {
+        titulo: "PINTURA",
+        subtitulo: "Predial e residencial",
+        resumo: "Renove ambientes e fachadas com acabamento limpo, tinta de qualidade e proteção duradoura.",
+        descricao: "Executamos pintura completa de apartamentos, casas, condomínios e fachadas comerciais, cuidando da preparação da superfície até o acabamento final.",
+        itens: [
+          "Pintura interna e externa (residencial e predial)",
+          "Aplicação de massa corrida, massa acrílica e lixamento",
+          "Texturas, grafiato e efeitos decorativos",
+          "Tratamento contra umidade, mofo e descascamento",
+          "Pintura e envernizamento de portas, grades e portões"
+        ],
+        imagem: "fotos/pintura.jpg",
+        cor: "linear-gradient(135deg, #0b2d61 0%, #f58220 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="34" height="14" rx="3" fill="#f58220" stroke="#fff"/><path d="M44 17h6v12l-20 6v6"/><rect x="26" y="41" width="8" height="15" rx="2" fill="#fff"/></svg>`
+      },
+      {
+        titulo: "HIDRÁULICA",
+        subtitulo: "Encanamento e reparos",
+        resumo: "Acabe com vazamentos, infiltrações e problemas de pressão com rapidez e segurança.",
+        descricao: "Atendimento completo em instalações e reparos hidráulicos para evitar desperdício de água e danos estruturais no seu imóvel.",
+        itens: [
+          "Caça e reparo de vazamentos e infiltrações",
+          "Troca de tubulações, registros, válvulas e sifões",
+          "Instalação de torneiras, chuveiros, pias e vasos sanitários",
+          "Limpeza e manutenção de caixas d'água e bombas",
+          "Desentupimento e adequação de pontos de água e esgoto"
+        ],
+        imagem: "fotos/hidraulica.jpg",
+        cor: "linear-gradient(135deg, #072957 0%, #1d8cf8 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10C32 10 16 28 16 40a16 16 0 0 0 32 0C48 28 32 10 32 10z" fill="#38bdf8"/><path d="M25 41a7 7 0 0 0 7 7" stroke="#fff"/></svg>`
+      },
+      {
+        titulo: "ELÉTRICA",
+        subtitulo: "Instalações e manutenção",
+        resumo: "Segurança para sua família e empresa com instalações elétricas dentro das normas técnicas.",
+        descricao: "Prevenimos curtos-circuitos, sobrecargas e alto consumo realizando instalações e manutenções elétricas confiáveis.",
+        itens: [
+          "Montagem e modernização de quadros de disjuntores (QDC)",
+          "Passagem de fiação, troca de cabos e aterramento",
+          "Instalação de tomadas, interruptores e chuveiros elétricos",
+          "Projeto e instalação de luminárias, spots, LED e refletores",
+          "Instalação de ventiladores de teto e ar-condicionado (ponto elétrico)"
+        ],
+        imagem: "fotos/eletrica.jpg",
+        cor: "linear-gradient(135deg, #0b2d61 0%, #eab308 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><polygon points="35 8 14 36 30 36 27 56 50 28 34 28 35 8" fill="#facc15"/></svg>`
+      },
+      {
+        titulo: "DRYWALL",
+        subtitulo: "Divisórias e forros",
+        resumo: "Obra limpa, rápida e moderna para dividir ambientes e rebaixar tetos com iluminação embutida.",
+        descricao: "Transforme seus espaços sem quebra-quebra usando estruturas em gesso acartonado com ótimo acabamento e conforto acústico.",
+        itens: [
+          "Paredes divisórias para casas, salas comerciais e escritórios",
+          "Rebaixamento de teto e forros em drywall",
+          "Sancas abertas/fechadas e cortineiros com fita de LED",
+          "Painéis, estantes e nichos planejados em gesso",
+          "Isolamento termoacústico com lã de vidro ou rocha"
+        ],
+        imagem: "fotos/drywall.jpg",
+        cor: "linear-gradient(135deg, #0b2d61 0%, #64748b 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="14" width="44" height="36" rx="3" fill="rgba(255,255,255,0.18)"/><line x1="32" y1="14" x2="32" y2="50"/><line x1="10" y1="32" x2="54" y2="32"/></svg>`
+      },
+      {
+        titulo: "REVESTIMENTOS",
+        subtitulo: "Pisos e paredes",
+        resumo: "Assentamento perfeito de porcelanatos, cerâmicas e revestimentos para valorizar seu imóvel.",
+        descricao: "Instalação alinhada, nivelada e resistente de pisos e revestimentos para áreas internas, externas, cozinhas e banheiros.",
+        itens: [
+          "Assentamento de porcelanato, cerâmica e pastilhas",
+          "Instalação de pisos vinílicos e laminados",
+          "Revestimento de cozinhas, banheiros, áreas gourmet e fachadas",
+          "Nivelamento de contrapiso e aplicação de rodapés",
+          "Rejuntamento acrílico, epóxi e impermeabilização de áreas molhadas"
+        ],
+        imagem: "fotos/revestimentos.jpg",
+        cor: "linear-gradient(135deg, #0b2d61 0%, #009846 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="10" width="20" height="20" fill="#009846"/><rect x="34" y="10" width="20" height="20" fill="rgba(255,255,255,0.25)"/><rect x="10" y="34" width="20" height="20" fill="rgba(255,255,255,0.25)"/><rect x="34" y="34" width="20" height="20" fill="#f58220"/></svg>`
+      },
+      {
+        titulo: "BLINDEX",
+        subtitulo: "Vidros e box",
+        resumo: "Elegância e segurança em vidros temperados sob medida para banheiros, salas e varandas.",
+        descricao: "Fornecimento, instalação e manutenção de estruturas em vidro temperado com ferragens resistentes e vedação perfeita.",
+        itens: [
+          "Box para banheiro (de correr, abrir ou até o teto)",
+          "Portas, janelas e divisórias em vidro temperado",
+          "Fechamento de varandas, sacadas e áreas de serviço",
+          "Espelhos sob medida e tampos de vidro",
+          "Manutenção: troca de roldanas, molas de piso e fechaduras"
+        ],
+        imagem: "fotos/blindex.jpg",
+        cor: "linear-gradient(135deg, #062b52 0%, #06b6d4 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="12" y="10" width="40" height="44" rx="2" fill="rgba(56,189,248,0.3)"/><line x1="32" y1="10" x2="32" y2="54"/><line x1="18" y1="18" x2="26" y2="26"/><line x1="38" y1="18" x2="46" y2="26"/></svg>`
+      },
+      {
+        titulo: "ESQUADRIAS EM ALUMÍNIO",
+        subtitulo: "Janelas e portas",
+        resumo: "Durabilidade, vedação contra chuva e visual sofisticado em portas, janelas e portões.",
+        descricao: "Soluções sob medida em alumínio de alta resistência que não enferrujam e garantem conforto térmico e acústico.",
+        itens: [
+          "Janelas e portas de correr, basculantes e maxim-ar",
+          "Portões sociais e de garagem em alumínio",
+          "Guarda-corpos e corrimãos para escadas e sacadas",
+          "Telas mosquiteiras e venezianas sob medida",
+          "Manutenção, ajuste de trilhos e troca de borrachas de vedação"
+        ],
+        imagem: "fotos/esquadrias.jpg",
+        cor: "linear-gradient(135deg, #0b2d61 0%, #94a3b8 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="12" width="44" height="40" rx="2" fill="rgba(255,255,255,0.15)"/><rect x="15" y="17" width="15" height="30"/><rect x="34" y="17" width="15" height="30"/></svg>`
+      },
+      {
+        titulo: "AUTOMAÇÕES",
+        subtitulo: "Portões e sistemas inteligentes",
+        resumo: "Mais praticidade e segurança no seu dia a dia com portões automáticos e tecnologia inteligente.",
+        descricao: "Modernize sua casa ou condomínio com sistemas automatizados de abertura, controle de acesso e monitoramento.",
+        itens: [
+          "Instalação e manutenção de motores em portões (deslizante e basculante)",
+          "Configuração de controles remotos e abertura pelo celular",
+          "Fechaduras digitais/eletrônicas e controle de acesso",
+          "Interfones, vídeo porteiros e travas eletromagnéticas",
+          "Automação de iluminação e sistemas inteligentes"
+        ],
+        imagem: "fotos/automacoes.jpg",
+        cor: "linear-gradient(135deg, #061c3d 0%, #10b981 140%)",
+        svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 26a28 28 0 0 1 40 0"/><path d="M19 34a18 18 0 0 1 26 0"/><path d="M26 42a8 8 0 0 1 12 0"/><circle cx="32" cy="50" r="3" fill="#10b981"/></svg>`
+      }
+    ];
+
+    const grid = document.getElementById("servicesGrid");
+    const modal = document.getElementById("serviceModal");
+    const modalHeader = document.getElementById("modalHeader");
+    const modalClose = document.getElementById("modalClose");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalList = document.getElementById("modalList");
+    const modalWhats = document.getElementById("modalWhats");
+    const modalWhatsText = document.getElementById("modalWhatsText");
+
+    // Cria os cards na tela
+    servicos.forEach((s, index) => {
+      const card = document.createElement("button");
+      card.className = "service-card";
+      card.type = "button";
+      card.innerHTML = `
+        <div class="card-media" style="background: ${s.cor};">
+          <img src="${s.imagem}" alt="${s.titulo}" onerror="this.style.display='none'" />
+          ${s.svg}
+          <span class="card-tag">Ver detalhes +</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>${s.titulo}</h3>
+            <p>${s.resumo}</p>
+          </div>
+          <div class="card-footer">
+            <span>${s.subtitulo}</span>
+            <span>Saiba mais ➔</span>
+          </div>
+        </div>
+      `;
+      card.addEventListener("click", () => abrirModal(index));
+      grid.appendChild(card);
+    });
+
+    function abrirModal(index) {
+      const s = servicos[index];
+      const mediaAntiga = modalHeader.querySelectorAll("img, svg:not(.keep)");
+      mediaAntiga.forEach(el => el.remove());
+
+      modalHeader.style.background = s.cor;
+      modalHeader.insertAdjacentHTML("beforeend", `
+        <img src="${s.imagem}" alt="${s.titulo}" onerror="this.style.display='none'" />
+        ${s.svg}
+      `);
+
+      modalTitle.textContent = s.titulo;
+      modalSub.textContent = s.subtitulo;
+      modalDesc.textContent = s.descricao;
+
+      modalList.innerHTML = "";
+      s.itens.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        modalList.appendChild(li);
+      });
+
+      const msg = encodeURIComponent(`Olá! Vim pelo site da SERVICEPROBRASIL e gostaria de um orçamento para ${s.titulo}.`);
+      modalWhats.href = `https://wa.me/5521968900193?text=${msg}`;
+      modalWhatsText.textContent = `Pedir Orçamento de ${s.titulo}`;
+
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", fecharModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) fecharModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharModal();
+    });
+  </script>
 </body>
 </html>
