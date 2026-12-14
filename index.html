@@ -199,7 +199,7 @@
 
     .card-media {
       position: relative;
-      height: 92px;
+      height: 110px;
       width: 100%;
       background: linear-gradient(135deg, #0b2d61 0%, #13448f 100%);
       display: flex;
@@ -214,6 +214,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       z-index: 2;
     }
 
@@ -277,7 +278,7 @@
       .hero h1 { font-size: 1.75rem; }
       .logo-box { max-width: 195px; padding: 12px 16px; }
       .services-grid { gap: 10px; }
-      .card-media { height: 70px; }
+      .card-media { height: 84px; }
       .card-media .svg-fallback { width: 34px; height: 34px; }
       .card-tag { display: none; }
       .card-body { padding: 11px 11px; }
@@ -434,7 +435,7 @@
 
     .modal-header {
       position: relative;
-      height: 150px;
+      height: 180px;
       background: linear-gradient(135deg, #061c3d 0%, #13448f 100%);
       display: flex;
       align-items: center;
@@ -448,6 +449,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       z-index: 2;
     }
 
@@ -727,7 +729,7 @@
           "Tratamento contra umidade, mofo e descascamento",
           "Pintura e envernizamento de portas, grades e portões"
         ],
-        imagem: "fotos/pintura.png",
+        imagem: "pintura.png",
         cor: "linear-gradient(135deg, #0b2d61 0%, #f58220 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="34" height="14" rx="3" fill="#f58220" stroke="#fff"/><path d="M44 17h6v12l-20 6v6"/><rect x="26" y="41" width="8" height="15" rx="2" fill="#fff"/></svg>`
       },
@@ -743,7 +745,7 @@
           "Limpeza e manutenção de caixas d'água e bombas",
           "Desentupimento e adequação de pontos de água e esgoto"
         ],
-        imagem: "fotos/hidraulica.jpg",
+        imagem: "hidraulica.png",
         cor: "linear-gradient(135deg, #072957 0%, #1d8cf8 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10C32 10 16 28 16 40a16 16 0 0 0 32 0C48 28 32 10 32 10z" fill="#38bdf8"/><path d="M25 41a7 7 0 0 0 7 7" stroke="#fff"/></svg>`
       },
@@ -759,7 +761,7 @@
           "Projeto e instalação de luminárias, spots, LED e refletores",
           "Pontos elétricos para ar-condicionado e equipamentos comerciais"
         ],
-        imagem: "fotos/eletrica.jpg",
+        imagem: "eletrica.png",
         cor: "linear-gradient(135deg, #0b2d61 0%, #eab308 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><polygon points="35 8 14 36 30 36 27 56 50 28 34 28 35 8" fill="#facc15"/></svg>`
       },
@@ -775,7 +777,7 @@
           "Painéis, estantes e nichos planejados em gesso",
           "Isolamento termoacústico com lã de vidro ou rocha"
         ],
-        imagem: "fotos/drywall.jpg",
+        imagem: "drywall.png",
         cor: "linear-gradient(135deg, #0b2d61 0%, #64748b 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="14" width="44" height="36" rx="3" fill="rgba(255,255,255,0.18)"/><line x1="32" y1="14" x2="32" y2="50"/><line x1="10" y1="32" x2="54" y2="32"/></svg>`
       },
@@ -791,7 +793,7 @@
           "Nivelamento de contrapiso e aplicação de rodapés",
           "Rejuntamento acrílico, epóxi e impermeabilização"
         ],
-        imagem: "fotos/revestimentos.jpg",
+        imagem: "revestimentos.png",
         cor: "linear-gradient(135deg, #0b2d61 0%, #009846 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="10" width="20" height="20" fill="#009846"/><rect x="34" y="10" width="20" height="20" fill="rgba(255,255,255,0.25)"/><rect x="10" y="34" width="20" height="20" fill="rgba(255,255,255,0.25)"/><rect x="34" y="34" width="20" height="20" fill="#f58220"/></svg>`
       },
@@ -807,7 +809,7 @@
           "Espelhos sob medida e tampos de vidro",
           "Manutenção: troca de roldanas, molas de piso e fechaduras"
         ],
-        imagem: "fotos/blindex.jpg",
+        imagem: "blindex.png",
         cor: "linear-gradient(135deg, #062b52 0%, #06b6d4 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="12" y="10" width="40" height="44" rx="2" fill="rgba(56,189,248,0.3)"/><line x1="32" y1="10" x2="32" y2="54"/><line x1="18" y1="18" x2="26" y2="26"/><line x1="38" y1="18" x2="46" y2="26"/></svg>`
       },
@@ -823,7 +825,7 @@
           "Telas mosquiteiras e venezianas sob medida",
           "Manutenção, ajuste de trilhos e troca de borrachas"
         ],
-        imagem: "fotos/esquadrias.jpg",
+        imagem: "esquadrias.png",
         cor: "linear-gradient(135deg, #0b2d61 0%, #94a3b8 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="12" width="44" height="40" rx="2" fill="rgba(255,255,255,0.15)"/><rect x="15" y="17" width="15" height="30"/><rect x="34" y="17" width="15" height="30"/></svg>`
       },
@@ -839,7 +841,7 @@
           "Interfones, vídeo porteiros e travas eletromagnéticas",
           "Automação de iluminação e sistemas inteligentes"
         ],
-        imagem: "fotos/automacoes.jpg",
+        imagem: "automacoes.png",
         cor: "linear-gradient(135deg, #061c3d 0%, #10b981 140%)",
         svg: `<svg class="svg-fallback" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 26a28 28 0 0 1 40 0"/><path d="M19 34a18 18 0 0 1 26 0"/><path d="M26 42a8 8 0 0 1 12 0"/><circle cx="32" cy="50" r="3" fill="#10b981"/></svg>`
       }
